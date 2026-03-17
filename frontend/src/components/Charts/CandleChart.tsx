@@ -34,12 +34,13 @@ interface ChartCandle {
   high: number;
   low: number;
   close: number;
+  volume: number;
 }
 
-const CandleChart: React.FC<CandleChartProps> = ({ 
-  candles = [], 
-  symbol = 'BTCUSDT', 
-  timeframe = '1m' 
+const CandleChart: React.FC<CandleChartProps> = ({
+  candles = [],
+  symbol = 'BTCUSDT',
+  timeframe = '1m'
 }) => {
   const theme = useTheme();
 
@@ -58,8 +59,9 @@ const CandleChart: React.FC<CandleChartProps> = ({
   // Format data for Recharts
 
 
-  const latestPrice = candles[candles.length - 1]?.close ?? 0;
+  // const latestPrice = candles[candles.length - 1]?.close ?? 0;
   const firstPrice = candles[0]?.close ?? 0;
+  const latestPrice = candles[candles.length - 1]?.close ?? 0; 
   const change = latestPrice - firstPrice;
   const changePercent = firstPrice ? (change / firstPrice) * 100 : 0;
 
@@ -104,23 +106,23 @@ const CandleChart: React.FC<CandleChartProps> = ({
   };
 
   return (
-    <Paper elevation={3} sx={{ p: 2, height: '500px' }}>
+    <Paper elevation={3} sx={{ p: 2, height: '550px' }}>
       <Box sx={{ mb: 2 }}>
         <Typography variant="h6">
           {symbol} - {timeframe}
         </Typography>
-        <Typography 
-          variant="h4" 
+        <Typography
+          variant="h4"
           color={change >= 0 ? 'success.main' : 'error.main'}
         >
           ${latestPrice.toFixed(2)}
-          <Typography 
-            component="span" 
+          <Typography
+            component="span"
             variant="body1"
             color={change >= 0 ? 'success.main' : 'error.main'}
             sx={{ ml: 1 }}
           >
-            {change >= 0 ? '↗' : '↘'} 
+            {change >= 0 ? '↗' : '↘'}
             {change.toFixed(2)} ({changePercent.toFixed(2)}%)
           </Typography>
         </Typography>
@@ -129,11 +131,11 @@ const CandleChart: React.FC<CandleChartProps> = ({
       <ResponsiveContainer width="100%" height="90%">
         <AreaChart data={candles}>
           <CartesianGrid strokeDasharray="3 3" stroke="#444" />
-          <XAxis 
-            dataKey="time" 
+          <XAxis
+            dataKey="time"
             tickFormatter={(v) => format(new Date(v * 1000), 'HH:mm')}
           />
-          <YAxis 
+          <YAxis
             stroke="#888"
             tick={{ fill: '#888', fontSize: 12 }}
             domain={['dataMin', 'dataMax']}
@@ -143,14 +145,14 @@ const CandleChart: React.FC<CandleChartProps> = ({
           <Tooltip content={<CustomTooltip />} />
           <defs>
             <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-              <stop 
-                offset="5%" 
-                stopColor={change >= 0 ? '#4caf50' : '#f44336'} 
+              <stop
+                offset="5%"
+                stopColor={change >= 0 ? '#4caf50' : '#f44336'}
                 stopOpacity={0.8}
               />
-              <stop 
-                offset="95%" 
-                stopColor={change >= 0 ? '#4caf50' : '#f44336'} 
+              <stop
+                offset="95%"
+                stopColor={change >= 0 ? '#4caf50' : '#f44336'}
                 stopOpacity={0}
               />
             </linearGradient>
@@ -164,10 +166,10 @@ const CandleChart: React.FC<CandleChartProps> = ({
             dot={{ r: 1 }}
             activeDot={{ r: 4 }}
           />
-          <ReferenceLine 
-            y={firstPrice} 
-            stroke="#666" 
-            strokeDasharray="3 3" 
+          <ReferenceLine
+            y={firstPrice}
+            stroke="#666"
+            strokeDasharray="3 3"
           />
         </AreaChart>
       </ResponsiveContainer>
