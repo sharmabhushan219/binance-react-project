@@ -50,7 +50,7 @@ const DashboardPage: React.FC = () => {
   loading,
   stats
 } = useMarketData();
-const { refreshData, error, systemInfo, fetchCandles, updateMarket, candles } = useMarket();
+const { refreshData, error, systemInfo, updateMarket, candles } = useMarket();
   console.log('Candles:', chartCandles);
 
   const { user, logout } = useAuth(); // Get auth context
