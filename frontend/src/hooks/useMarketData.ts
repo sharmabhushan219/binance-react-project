@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useMarket } from "../contexts/MarketContext";
+import { UTCTimestamp } from "lightweight-charts";
 
 export const useMarketData = () => {
     const {
@@ -20,7 +21,7 @@ export const useMarketData = () => {
         };
         console.log('Mapping candles for chart:', candles);
         return candles.map(candle => ({
-            time: new Date(candle.timestamp).getTime() / 1000, // Convert ms to s
+            time: (new Date(candle.timestamp).getTime() / 1000) as UTCTimestamp,
             open: Number(candle.open),
             high: Number(candle.high),
             low: Number(candle.low),

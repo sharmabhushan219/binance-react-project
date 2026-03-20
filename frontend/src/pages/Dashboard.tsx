@@ -24,12 +24,13 @@ import { useMarket } from '@/contexts/MarketContext';
 import { useAuth } from '@/contexts/AuthContext';
 import SymbolSelector from '@/components/Forms/SymbolSelector';
 import TimeframeSelector from '@/components/Forms/TimeframeSelector';
-import CandleChart from '@/components/Charts/CandleChart';
+// import CandleChart from '@/components/Charts/CandleChart';
 import Loading from '@/components/Common/Loading';
 import ErrorDisplay from '@/components/Common/ErrorDisplay';
 import { Candle } from '@/types';
 import { useMarketData } from '@/hooks/useMarketData';
 import { ErrorBoundary } from './ErrorBoundary';
+import CandleStickChart from '@/components/Charts/CandleStickCharts';
 
 interface FormValues {
   symbol: string;
@@ -266,7 +267,12 @@ const { refreshData, error, systemInfo, fetchCandles, updateMarket, candles } = 
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, lg: 8 }}>
           <ErrorBoundary>
-            <CandleChart
+            {/* <CandleChart
+              candles={chartCandles}
+              symbol={symbol}
+              timeframe={timeframe}
+            /> */}
+            <CandleStickChart
               candles={chartCandles}
               symbol={symbol}
               timeframe={timeframe}
