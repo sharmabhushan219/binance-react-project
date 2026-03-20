@@ -64,7 +64,7 @@ export interface MarketContextType {
   error: string | null;
   systemInfo: SystemInfo | null;
   refreshData: () => void;
-  fetchCandles: (symbol: string, timeframe: string, limit?: number) => Promise<void>;
+  // fetchCandles: (symbol: string, timeframe: string, limit?: number) => Promise<void>;
   updateMarket: (symbol: string, timeframe: string) => Promise<void>;
 }
 
